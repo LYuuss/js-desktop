@@ -1,0 +1,29 @@
+{
+  "name": "js-desktop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "vite build",
+    "prestart": "npm run build",
+    "start": "node scripts/start.js",
+    "start-max": "npm start -- --max",
+    "start-debug": "npm start -- --debug",
+    "pretest": "npm run build",
+    "test": "node --test tests/desktop.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.1",
+    "electron": "45.6.1",
+    "playwright": "1.65.2",
+    "vite": "8.4.1"
+  },
+  "dependencies": {
+    "d3": "7.9.2",
+    "vue": "3.5.47"
+  }
+}
