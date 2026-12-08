@@ -175,27 +175,43 @@ async function serveFile(url) {
     }
 }
 
+function applyCachePolicy(response) {
+    const headers = new Headers(response.headers);
+
+    headers.set('Cache-Control', 'no-store');
+
+    if (!headers.has('Vary')) {
+        headers.set('Vary', 'Accept-Encoding');
+    }
+
+    return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+    });
+}
+
 function registerDesktopProtocol() {
     protocol.handle('app', async request => {
         const url = new URL(request.url);
 
+        let response;
+
         if (url.host !== 'desktop') {
-            return new Response('Not found', {
+            response = new Response('Not found', {
                 status: 404
             });
-        }
-
-        if (url.pathname.startsWith('/api/')) {
-            return forwardApiRequest(request, url);
-        }
-
-        if (!['GET', 'HEAD'].includes(request.method)) {
-            return new Response('Method not allowed', {
+        } else if (url.pathname.startsWith('/api/')) {
+            response = await forwardApiRequest(request, url);
+        } else if (!['GET', 'HEAD'].includes(request.method)) {
+            response = new Response('Method not allowed', {
                 status: 405
             });
+        } else {
+            response = await serveFile(url);
         }
 
-        return serveFile(url);
+        return applyCachePolicy(response);
     });
 }
 
