@@ -1,6 +1,15 @@
-import './assets/main.css'
+import { createApp } from 'vue';
 
-import { createApp } from 'vue'
-import App from './App.vue'
+import {
+    createApiClient
+} from '@e12110037/js-npmpackage/api-client';
 
-createApp(App).mount('#app')
+import {
+    SharedApp
+} from '@e12110037/js-npmpackage/vue';
+
+import '@e12110037/js-npmpackage/vue.css';
+
+const api = createApiClient('/api');
+
+createApp(SharedApp, { api }).mount('#app');
